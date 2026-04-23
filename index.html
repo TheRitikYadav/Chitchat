@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitchat - Silent Communication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <main id="chat-container">
+        <!-- Messages will appear here -->
+        <div id="active-message-container">
+            <h1 id="active-message">Type something...</h1>
+        </div>
+        <div id="history-container"></div>
+    </main>
+
+    <div class="ui-overlay">
+        <div class="controls">
+            <div class="emoji-bar">
+                <button class="emoji-btn" onclick="sendEmoji('🤫')">🤫</button>
+                <button class="emoji-btn" onclick="sendEmoji('😂')">😂</button>
+                <button class="emoji-btn" onclick="sendEmoji('👀')">👀</button>
+                <button class="emoji-btn" onclick="sendEmoji('🔥')">🔥</button>
+                <button class="emoji-btn" onclick="sendEmoji('👍')">👍</button>
+                <button class="emoji-btn" onclick="toggleEmojiPicker()">+</button>
+            </div>
+            
+            <div class="input-wrapper">
+                <button id="gif-toggle" class="icon-btn" title="Send GIF">
+                    <i data-lucide="image"></i>
+                </button>
+                <input type="text" id="chat-input" placeholder="Say something quietly..." autocomplete="off">
+                <button id="send-btn" class="icon-btn">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GIF Picker (Hidden by default) -->
+    <div id="gif-picker" class="picker-overlay hidden">
+        <div class="picker-content">
+            <div class="picker-header">
+                <h3>Trending GIFs</h3>
+                <button onclick="toggleGifPicker()" class="close-btn">&times;</button>
+            </div>
+            <div class="gif-grid" id="gif-results">
+                <!-- GIFs will be loaded here -->
+                <div class="gif-placeholder">Searching...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
